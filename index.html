@@ -163,6 +163,54 @@
     }
     .btn-zap-direct:hover { background: rgba(37, 211, 102, 0.2); }
 
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .proof-item {
+      background: rgba(30, 41, 66, 0.72);
+      border: 1px solid rgba(212, 160, 23, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .proof-val { font-size: 16px; font-weight: 800; color: var(--gold-light); line-height: 1.15; }
+    .proof-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .pillars-section { margin-top: 22px; }
+    .pillars-title {
+      font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 10px; text-align: center;
+    }
+    .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pillar-mini {
+      background: rgba(30, 41, 66, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .pillar-mini h3 { font-size: 12.5px; font-weight: 700; color: var(--text-white); margin-bottom: 4px; }
+    .pillar-mini p { font-size: 11.5px; color: var(--text-muted); line-height: 1.38; }
+
+    .btn-pdf {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; margin-top: 12px;
+      background: rgba(212, 160, 23, 0.12);
+      border: 1px solid rgba(212, 160, 23, 0.45);
+      color: var(--gold-light);
+      text-decoration: none; font-weight: 700; font-size: 13.5px;
+      padding: 12px 16px; border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .btn-pdf:hover { background: rgba(212, 160, 23, 0.22); }
+
+    @media (max-width: 440px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+
     .privacy-note { text-align: center; font-size: 11.5px; color: var(--text-muted); margin-top: 12px; }
 
     .success-box { display: none; text-align: center; padding: 14px 6px; }
@@ -199,7 +247,26 @@
     <section class="hero">
       <div class="badge">Diagnóstico Gratuito • 15 Segundos</div>
       <h1>Elimine <span>retrabalho e processos manuais</span> que travam o lucro da sua empresa.</h1>
-      <p>Preencha 3 campos rápidos para receber nosso Checklist de Desperdícios + análise inicial gratuita da sua rotina.</p>
+      <p>Engenharia de processos (Lean Six Sigma Black Belt) + Automação &amp; Sistemas sob medida. Preencha 3 campos rápidos para receber nosso diagnóstico inicial gratuito.</p>
+    </section>
+
+    <section class="proof-strip" aria-label="Resultados comprovados">
+      <div class="proof-item">
+        <div class="proof-val">+35%</div>
+        <div class="proof-lbl">Produtividade operacional</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-val">R$ 300 mil+</div>
+        <div class="proof-lbl">Economia direta gerada</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-val">65% → 89%</div>
+        <div class="proof-lbl">KPI crítico em 30 dias</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-val">Dias → Min</div>
+        <div class="proof-lbl">Rotinas automatizadas</div>
+      </div>
     </section>
 
     <main class="form-card">
@@ -264,8 +331,33 @@
       </div>
     </main>
 
+    <section class="pillars-section">
+      <div class="pillars-title">4 Pilares de Atuação ST Consultoria</div>
+      <div class="pillars-grid">
+        <div class="pillar-mini">
+          <h3>01. Auditoria &amp; Fechamento</h3>
+          <p>Agentes de conferência automática de faturas, notas fiscais e desvios de margem.</p>
+        </div>
+        <div class="pillar-mini">
+          <h3>02. Painéis &amp; Apps Sob Medida</h3>
+          <p>Dashboards executivos, aplicativos leves e resumo diário automático de KPIs.</p>
+        </div>
+        <div class="pillar-mini">
+          <h3>03. APIs, WhatsApp &amp; RPA 24/7</h3>
+          <p>Integração de ERPs, marketplaces, emissores fiscais e WhatsApp oficial.</p>
+        </div>
+        <div class="pillar-mini">
+          <h3>04. Lean Six Sigma</h3>
+          <p>Projetos DMAIC, Kaizen, 5S, POPs e redução estruturada de custos.</p>
+        </div>
+      </div>
+      <a href="Carta_Servicos_ST_Consultoria.pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf">
+        📄 Baixar Carta de Serviços Executiva (PDF • 1 página)
+      </a>
+    </section>
+
     <footer>
-      © 2026 ST Consultoria e Gestão • @stconsultoriabr
+      © 2026 ST Consultoria e Gestão • @stconsultoriabr • CNPJ 60.979.657/0001-74
     </footer>
   </div>
 
