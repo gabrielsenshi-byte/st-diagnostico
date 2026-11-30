@@ -3,403 +3,942 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ST Consultoria e Gestão | Diagnóstico Rápido de Processos</title>
-  <meta name="description" content="Elimine desperdícios e trabalho manual na sua empresa. Receba um Diagnóstico Rápido de Processos da ST Consultoria e Gestão." />
+  <title>ST Consultoria e Gestão | Engenharia de Processos &amp; Automação</title>
+  <meta name="description" content="Consultoria executiva em eficiência operacional, Lean Six Sigma, auditoria automatizada e sistemas sob medida." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #0f172a;
-      --card-bg: #1e2942;
-      --card-border: rgba(212, 160, 23, 0.28);
-      --gold: #d4a017;
-      --gold-light: #e9be49;
-      --text-white: #f8fafc;
-      --text-muted: #94a3b8;
-      --success: #10b981;
-      --input-bg: #121a2d;
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F1EC;
+      --navy: #131C2E;
+      --navy-soft: #25334D;
+      --bronze: #9A7228;
+      --bronze-light: #C69B4B;
+      --ink: #161E2E;
+      --muted: #5B6578;
+      --line: #E5E1D8;
+      --line-strong: #D3CEC2;
+      --success: #166534;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top right, #1e2d4f 0%, var(--bg-dark) 62%);
-      color: var(--text-white);
-      min-height: 100vh;
-      line-height: 1.5;
-      padding: 20px 16px 40px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .container { max-width: 540px; margin: 0 auto; }
-
-    .brand-header {
+    /* Sticky Editorial Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.35s var(--ease);
+    }
+    .navbar.scrolled {
+      box-shadow: 0 6px 24px rgba(19, 28, 46, 0.06);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 24px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      background: var(--navy);
+      color: var(--bronze-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      transition: transform 0.3s var(--ease);
+    }
+    .brand:hover .brand-mark { transform: translateY(-1px); }
+    .brand-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1.5px;
+      background: var(--bronze);
+      transition: width 0.3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 9px 18px;
+      border: 1px solid var(--navy);
+      border-radius: 4px;
+      color: var(--navy) !important;
+      font-weight: 600 !important;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease) !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--navy);
+      color: #FFFFFF !important;
     }
 
-    .logo-bar { width: 40px; height: 3px; background: var(--gold); margin-bottom: 2px; border-radius: 2px; }
-    .logo-text { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 800; color: var(--gold); line-height: 1; }
-    .brand-name { display: block; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-    .brand-sub { display: block; font-size: 11.5px; color: var(--text-muted); }
+    /* Layout Helpers */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-    .hero { margin-bottom: 20px; }
-    .badge {
-      display: inline-block;
-      background: rgba(212, 160, 23, 0.14);
-      border: 1px solid rgba(212, 160, 23, 0.35);
-      color: var(--gold-light);
+    /* Hero Split */
+    .hero-section {
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .hero-grid > * { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      color: var(--bronze);
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1.5px;
+      background: var(--bronze);
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(36px, 4.4vw, 54px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      margin-bottom: 22px;
+    }
+    .hero-lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+    .btn-primary-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      background: transparent;
+      border: 1px solid var(--navy);
+      border-radius: 4px;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s var(--ease);
+    }
+    .btn-primary-outline:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(19, 28, 46, 0.14);
+    }
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+    .btn-subtle:hover {
+      color: var(--navy);
+      background: var(--surface-alt);
     }
 
-    h1 { font-size: 25px; font-weight: 800; line-height: 1.22; margin-bottom: 8px; letter-spacing: -0.4px; }
-    h1 span { color: var(--gold-light); }
-    .hero p { font-size: 14px; color: var(--text-muted); }
+    /* Editorial Metrics Bar */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .metric {
+      padding-right: 10px;
+    }
+    .metric-val {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
 
+    /* Diagnostic Form Card (Architectural Surface) */
     .form-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 24px 20px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--navy);
+      border-radius: 6px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(19, 28, 46, 0.07);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .form-card:hover {
+      box-shadow: 0 24px 60px rgba(19, 28, 46, 0.1);
+    }
+    .form-header {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .form-header h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .form-header p {
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .field { margin-bottom: 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; color: var(--text-white); margin-bottom: 6px; }
-    label span.req { color: var(--gold); }
-    label span.opt { color: var(--text-muted); font-weight: 400; font-size: 12px; }
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+    label .req { color: var(--bronze); }
+    label .opt { color: var(--muted); font-weight: 400; }
 
     input[type="text"],
     input[type="tel"] {
       width: 100%;
-      background: var(--input-bg);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 13px 14px;
-      font-size: 15px;
-      color: var(--text-white);
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--ink);
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    input:focus {
+      background: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(19, 28, 46, 0.08);
     }
 
-    input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.16); }
-
-    .radio-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    .radio-option {
+    .radio-stack { display: flex; flex-direction: column; gap: 7px; }
+    .radio-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--input-bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 11px 13px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
       cursor: pointer;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--text-white);
-      transition: border-color 0.2s, background 0.2s;
+      color: var(--ink);
+      transition: all 0.22s var(--ease);
     }
-
-    .radio-option:has(input:checked) {
-      border-color: var(--gold);
-      background: rgba(212, 160, 23, 0.1);
+    .radio-item:hover {
+      border-color: var(--line-strong);
+      background: #FFFFFF;
     }
-
-    .radio-option input { width: 17px; height: 17px; accent-color: var(--gold); flex-shrink: 0; }
+    .radio-item:has(input:checked) {
+      border-color: var(--navy);
+      background: #FFFFFF;
+      box-shadow: inset 3px 0 0 var(--bronze);
+    }
+    .radio-item input {
+      accent-color: var(--navy);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
 
     .btn-submit {
       width: 100%;
-      background: linear-gradient(135deg, var(--gold) 0%, #b8860b 100%);
-      color: #0b1120;
+      margin-top: 6px;
+      padding: 14px 20px;
+      background: var(--navy);
+      color: #FFFFFF;
       border: none;
-      border-radius: 12px;
-      padding: 15px 18px;
-      font-size: 15.5px;
-      font-weight: 800;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
       cursor: pointer;
-      transition: transform 0.15s, filter 0.2s;
-      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .btn-submit:hover {
+      background: var(--navy-soft);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(19, 28, 46, 0.18);
+    }
+    .btn-submit svg {
+      transition: transform 0.25s var(--ease);
+    }
+    .btn-submit:hover svg {
+      transform: translateX(4px);
     }
 
-    .btn-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    .divider {
+    .form-divider {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin: 16px 0 12px;
-      font-size: 12px;
-      color: var(--text-muted);
+      font-size: 11.5px;
+      color: var(--muted);
     }
-    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.1); }
+    .form-divider::before, .form-divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--line);
+    }
 
-    .btn-zap-direct {
+    .btn-whatsapp-clean {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      background: rgba(37, 211, 102, 0.12);
-      border: 1px solid rgba(37, 211, 102, 0.4);
-      color: #4ade80;
+      padding: 11px 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--navy);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      transition: background 0.2s;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.25s var(--ease);
     }
-    .btn-zap-direct:hover { background: rgba(37, 211, 102, 0.2); }
+    .btn-whatsapp-clean:hover {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .privacy {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
 
-    .proof-strip {
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 28px 8px;
+      animation: fadeSlide 0.5s var(--ease) forwards;
+    }
+    .success-mark {
+      width: 48px; height: 48px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--success);
+      color: var(--success);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .success-state h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .success-state p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-dark {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: none;
+    }
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 44px;
+    }
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 3.4vw, 42px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .section-dark .section-head h2 { color: #FFFFFF; }
+    .section-head p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .section-dark .section-head p { color: #B4BECE; }
+
+    /* 4 Pillars Grid */
+    .pillars-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 24px;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 32px 28px;
+      position: relative;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--bronze);
+      transition: width 0.45s var(--ease);
+    }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      box-shadow: 0 18px 42px rgba(19, 28, 46, 0.08);
+    }
+    .pillar-card:hover::before { width: 100%; }
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 18px;
     }
-    .proof-item {
-      background: rgba(30, 41, 66, 0.72);
-      border: 1px solid rgba(212, 160, 23, 0.22);
-      border-radius: 10px;
-      padding: 10px 12px;
-      text-align: center;
+    .pillar-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--bronze);
     }
-    .proof-val { font-size: 16px; font-weight: 800; color: var(--gold-light); line-height: 1.15; }
-    .proof-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .pillar-icon {
+      color: var(--navy);
+      opacity: 0.75;
+    }
+    .pillar-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .pillar-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .pillar-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pillar-list li {
+      font-size: 13px;
+      color: var(--ink);
+      padding-left: 16px;
+      position: relative;
+    }
+    .pillar-list li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 9px;
+      width: 6px; height: 1.5px;
+      background: var(--bronze);
+    }
 
-    .pillars-section { margin-top: 22px; }
-    .pillars-title {
-      font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-      color: var(--gold-light); margin-bottom: 10px; text-align: center;
+    /* Methodology Steps */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
     }
-    .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .pillar-mini {
-      background: rgba(30, 41, 66, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-top: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 12px;
+    .method-step {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 22px;
+      transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
     }
-    .pillar-mini h3 { font-size: 12.5px; font-weight: 700; color: var(--text-white); margin-bottom: 4px; }
-    .pillar-mini p { font-size: 11.5px; color: var(--text-muted); line-height: 1.38; }
+    .method-step:hover {
+      border-top-color: var(--bronze-light);
+      transform: translateY(-3px);
+    }
+    .method-step span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--bronze-light);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .method-step h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .method-step p {
+      font-size: 13.5px;
+      color: #B4BECE;
+      line-height: 1.65;
+    }
 
-    .btn-pdf {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; margin-top: 12px;
-      background: rgba(212, 160, 23, 0.12);
-      border: 1px solid rgba(212, 160, 23, 0.45);
-      color: var(--gold-light);
-      text-decoration: none; font-weight: 700; font-size: 13.5px;
-      padding: 12px 16px; border-radius: 10px;
-      transition: background 0.2s;
+    /* Footer */
+    footer {
+      background: #0D1422;
+      color: #94A3B8;
+      padding: 36px 0;
+      font-size: 12.5px;
     }
-    .btn-pdf:hover { background: rgba(212, 160, 23, 0.22); }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover { color: var(--bronze-light); }
 
-    @media (max-width: 440px) {
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .metrics-row { grid-template-columns: repeat(2, 1fr); }
       .pillars-grid { grid-template-columns: 1fr; }
+      .method-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-section { padding: 40px 0 52px; }
+      .section { padding: 56px 0; }
     }
-
-    .privacy-note { text-align: center; font-size: 11.5px; color: var(--text-muted); margin-top: 12px; }
-
-    .success-box { display: none; text-align: center; padding: 14px 6px; }
-    .success-icon {
-      width: 58px; height: 58px; border-radius: 50%;
-      background: rgba(16, 185, 129, 0.15); border: 2px solid var(--success); color: var(--success);
-      display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 16px;
-    }
-    .success-box h2 { font-size: 21px; margin-bottom: 8px; }
-    .success-box p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
-
-    .btn-whatsapp {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; background: #25d366; color: #062814; text-decoration: none;
-      font-weight: 800; font-size: 15px; padding: 15px 20px; border-radius: 12px;
-    }
-
-    footer { text-align: center; margin-top: 26px; font-size: 11.5px; color: var(--text-muted); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="brand-header">
-      <div>
-        <div class="logo-bar"></div>
-        <div class="logo-text">ST</div>
-      </div>
-      <div>
-        <span class="brand-name">ST Consultoria e Gestão</span>
-        <span class="brand-sub">Processos • Eficiência Operacional • Automação</span>
-      </div>
-    </header>
 
-    <section class="hero">
-      <div class="badge">Diagnóstico Gratuito • 15 Segundos</div>
-      <h1>Elimine <span>retrabalho e processos manuais</span> que travam o lucro da sua empresa.</h1>
-      <p>Engenharia de processos (Lean Six Sigma Black Belt) + Automação &amp; Sistemas sob medida. Preencha 3 campos rápidos para receber nosso diagnóstico inicial gratuito.</p>
-    </section>
-
-    <section class="proof-strip" aria-label="Resultados comprovados">
-      <div class="proof-item">
-        <div class="proof-val">+35%</div>
-        <div class="proof-lbl">Produtividade operacional</div>
-      </div>
-      <div class="proof-item">
-        <div class="proof-val">R$ 300 mil+</div>
-        <div class="proof-lbl">Economia direta gerada</div>
-      </div>
-      <div class="proof-item">
-        <div class="proof-val">65% → 89%</div>
-        <div class="proof-lbl">KPI crítico em 30 dias</div>
-      </div>
-      <div class="proof-item">
-        <div class="proof-val">Dias → Min</div>
-        <div class="proof-lbl">Rotinas automatizadas</div>
-      </div>
-    </section>
-
-    <main class="form-card">
-      <form id="diagnosticoForm">
-        <div class="field">
-          <label for="nome">1. Seu nome <span class="req">*</span></label>
-          <input type="text" id="nome" name="nome" placeholder="Ex: João Silva" required />
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">ST</div>
+        <div class="brand-text">
+          <strong>ST Consultoria e Gestão</strong>
+          <span>Processos · Eficiência · Automação</span>
         </div>
+      </a>
+      <div class="nav-links">
+        <a href="#atuacao">Pilares de Atuação</a>
+        <a href="#metodologia">Metodologia</a>
+        <a href="Carta_Servicos_ST_Consultoria.pdf" target="_blank" rel="noopener noreferrer">Portfólio PDF</a>
+        <a href="#diagnostico" class="nav-cta">Agendar Diagnóstico</a>
+      </div>
+    </div>
+  </nav>
 
-        <div class="field">
-          <label for="whatsapp">2. Seu WhatsApp <span class="req">*</span></label>
-          <input type="tel" id="whatsapp" name="whatsapp" placeholder="(14) 99999-9999" required />
-        </div>
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="reveal visible">
+          <div class="eyebrow">Consultoria Executiva &amp; Engenharia Operacional</div>
+          <h1>Operações enxutas, auditáveis e livres de retrabalho manual.</h1>
+          <p class="hero-lead">
+            Unimos engenharia de processos (Lean Six Sigma Black Belt) com automação, integrações e sistemas sob medida para devolver margem, controle e previsibilidade a indústrias, distribuidoras e empresas em crescimento.
+          </p>
+          <div class="hero-actions">
+            <a href="Carta_Servicos_ST_Consultoria.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+              Baixar Carta de Serviços (PDF)
+            </a>
+            <a href="#atuacao" class="btn-subtle">
+              Conhecer os 4 Pilares
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
 
-        <div class="field">
-          <label>3. Qual é o maior gargalo hoje? <span class="req">*</span></label>
-          <div class="radio-grid">
-            <label class="radio-option">
-              <input type="radio" name="gargalo" value="Muito trabalho manual em planilhas e WhatsApp" required checked />
-              Muito trabalho manual em planilhas e WhatsApp
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="gargalo" value="Falta de padrão na equipe e retrabalho frequente" />
-              Falta de padrão na equipe e retrabalho frequente
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="gargalo" value="Erros em faturas, conciliação ou custos ocultos" />
-              Erros em faturas, conciliação ou custos ocultos
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="gargalo" value="Falta de indicadores claros de produtividade e caixa" />
-              Falta de indicadores claros de produtividade e caixa
-            </label>
+          <div class="metrics-row">
+            <div class="metric">
+              <div class="metric-val" data-count="+35%">+35%</div>
+              <div class="metric-lbl">Ganho comprovado de produtividade</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val" data-count="R$ 300k+">R$ 300k+</div>
+              <div class="metric-lbl">Economia direta em operações</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">65 → 89%</div>
+              <div class="metric-lbl">Evolução de KPI crítico em 30 dias</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">Dias → Min</div>
+              <div class="metric-lbl">Rotinas manuais automatizadas</div>
+            </div>
           </div>
         </div>
 
-        <div class="field">
-          <label for="empresa">Empresa / Segmento <span class="opt">(opcional)</span></label>
-          <input type="text" id="empresa" name="empresa" placeholder="Ex: Distribuidora Alfa" />
+        <div class="form-card reveal visible delay-1" id="diagnostico">
+          <form id="diagnosticoForm">
+            <div class="form-header">
+              <h2>Diagnóstico Operacional</h2>
+              <p>Análise inicial gratuita (30 min, remota e confidencial).</p>
+            </div>
+
+            <div class="field">
+              <label for="nome">Nome completo <span class="req">*</span></label>
+              <input type="text" id="nome" name="nome" placeholder="Ex: João Silva" required />
+            </div>
+
+            <div class="field">
+              <label for="whatsapp">WhatsApp para retorno <span class="req">*</span></label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="(14) 99999-9999" required />
+            </div>
+
+            <div class="field">
+              <label>Principal prioridade operacional hoje <span class="req">*</span></label>
+              <div class="radio-stack">
+                <label class="radio-item">
+                  <input type="radio" name="gargalo" value="Auditoria de faturas, notas e fechamento" required checked />
+                  Auditoria de faturas, notas e fechamento
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="gargalo" value="Painéis executivos, KPIs e apps sob medida" />
+                  Painéis executivos, KPIs e apps sob medida
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="gargalo" value="Integração de sistemas, APIs e automação 24/7" />
+                  Integração de sistemas, APIs e automação 24/7
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="gargalo" value="Padronização de processos e Lean Six Sigma" />
+                  Padronização de processos e Lean Six Sigma
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="empresa">Empresa / Segmento <span class="opt">(opcional)</span></label>
+              <input type="text" id="empresa" name="empresa" placeholder="Ex: Distribuidora Alfa" />
+            </div>
+
+            <button type="submit" class="btn-submit">
+              Solicitar Diagnóstico Gratuito
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+
+            <div class="form-divider">ou contato direto</div>
+
+            <a href="https://wa.me/5514998288995?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20Diagn%C3%B3stico%20Operacional%20com%20a%20ST%20Consultoria." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-clean">
+              Falar diretamente via WhatsApp
+            </a>
+
+            <p class="privacy">Atendimento confidencial · Retorno direto com o consultor</p>
+          </form>
+
+          <div class="success-state" id="successBox">
+            <div class="success-mark">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Solicitação Registrada</h3>
+            <p>Seus dados foram enviados com segurança. Se desejar agilizar o agendamento, inicie o atendimento pelo WhatsApp abaixo.</p>
+            <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-submit" style="text-decoration:none;">
+              Continuar no WhatsApp da ST
+            </a>
+          </div>
         </div>
-
-        <button type="submit" class="btn-submit" id="btnSubmit">
-          Receber Diagnóstico Gratuito →
-        </button>
-
-        <div class="divider">ou se preferir</div>
-
-        <a href="https://wa.me/5514998288995?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20ST%20Consultoria%20e%20quero%20saber%20mais%20sobre%20o%20Diagn%C3%B3stico%20de%20Processos." target="_blank" rel="noopener noreferrer" class="btn-zap-direct">
-          💬 Chamar direto no WhatsApp da ST
-        </a>
-
-        <p class="privacy-note">🔒 100% confidencial • Retorno direto com o consultor</p>
-      </form>
-
-      <div class="success-box" id="successBox">
-        <div class="success-icon">✓</div>
-        <h2>Diagnóstico Solicitado!</h2>
-        <p>Recebemos seus dados. Toque no botão abaixo para receber o Checklist agora mesmo no WhatsApp:</p>
-        <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-          💬 Abrir WhatsApp da ST Agora
-        </a>
       </div>
-    </main>
+    </div>
+  </section>
 
-    <section class="pillars-section">
-      <div class="pillars-title">4 Pilares de Atuação ST Consultoria</div>
+  <section class="section" id="atuacao">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Especialidades</div>
+        <h2>Quatro frentes integradas para proteger sua margem.</h2>
+        <p>Não entregamos relatórios de gaveta: desenhamos o processo enxuto e construímos a tecnologia que garante a execução todos os dias.</p>
+      </div>
+
       <div class="pillars-grid">
-        <div class="pillar-mini">
-          <h3>01. Auditoria &amp; Fechamento</h3>
-          <p>Agentes de conferência automática de faturas, notas fiscais e desvios de margem.</p>
+        <article class="pillar-card reveal">
+          <div class="pillar-top">
+            <span class="pillar-num">01</span>
+            <svg class="pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>Auditoria Financeira, Fiscal &amp; Fechamento</h3>
+          <p>Eliminação de vazamentos silenciosos causados por conferência manual de faturas, notas fiscais e fechamentos lentos.</p>
+          <ul class="pillar-list">
+            <li>Agentes de análise e conferência automática de fechamentos</li>
+            <li>Auditoria recorrente de faturas, cobranças e divergências</li>
+            <li>Validação automatizada de emissão e controle fiscal</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card reveal delay-1">
+          <div class="pillar-top">
+            <span class="pillar-num">02</span>
+            <svg class="pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <h3>Painéis Executivos &amp; Apps Sob Medida</h3>
+          <p>Substituição de planilhas desconectadas por sistemas leves, bancos de dados seguros e indicadores em tempo real.</p>
+          <ul class="pillar-list">
+            <li>Dashboards de KPIs, SLAs e gestão visual (Power BI / Web)</li>
+            <li>Aplicativos operacionais sob medida em nuvem/VPS</li>
+            <li>Resumos executivos automáticos diários no WhatsApp e e-mail</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div class="pillar-top">
+            <span class="pillar-num">03</span>
+            <svg class="pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Integrações, APIs &amp; Robôs 24/7 (RPA)</h3>
+          <p>Conexão direta entre ERPs, marketplaces, emissores fiscais e WhatsApp oficial para zerar digitação repetitiva.</p>
+          <ul class="pillar-list">
+            <li>Integrações via APIs e Webhooks sob arquitetura estável</li>
+            <li>Comunicação automatizada via WhatsApp Oficial (Meta Cloud)</li>
+            <li>Robôs (RPA) para cadastros, baixas e consultas em portais</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card reveal delay-1">
+          <div class="pillar-top">
+            <span class="pillar-num">04</span>
+            <svg class="pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          </div>
+          <h3>Consultoria Lean Six Sigma &amp; Processos</h3>
+          <p>Estruturação operacional com rigor estatístico para empresas que precisam crescer sem perder eficiência.</p>
+          <ul class="pillar-list">
+            <li>Projetos DMAIC, Kaizen, 5S, VSM e eliminação de gargalos</li>
+            <li>Elaboração de POPs, auditoria interna e gestão A3 / 5W2H</li>
+            <li>Reestruturação de estoque, expedição e rotinas administrativas</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="metodologia">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow" style="color: var(--bronze-light);">Como Trabalhamos</div>
+        <h2>Do diagnóstico à operação rodando em 30 dias.</h2>
+        <p>Escopo transparente, entregas semanais mensuráveis e transferência completa de conhecimento para a sua equipe.</p>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-step reveal">
+          <span>Etapa 01 · Semana 1</span>
+          <h3>Diagnóstico &amp; Arquitetura</h3>
+          <p>Mapeamos os gargalos críticos, quantificamos as perdas de tempo e margem e definimos o plano exato de processo e tecnologia.</p>
         </div>
-        <div class="pillar-mini">
-          <h3>02. Painéis &amp; Apps Sob Medida</h3>
-          <p>Dashboards executivos, aplicativos leves e resumo diário automático de KPIs.</p>
+        <div class="method-step reveal delay-1">
+          <span>Etapa 02 · Semanas 2–3</span>
+          <h3>Construção &amp; Padronização</h3>
+          <p>Desenvolvemos as automações, auditorias, integrações e painéis em paralelo à padronização dos fluxos e POPs da equipe.</p>
         </div>
-        <div class="pillar-mini">
-          <h3>03. APIs, WhatsApp &amp; RPA 24/7</h3>
-          <p>Integração de ERPs, marketplaces, emissores fiscais e WhatsApp oficial.</p>
-        </div>
-        <div class="pillar-mini">
-          <h3>04. Lean Six Sigma</h3>
-          <p>Projetos DMAIC, Kaizen, 5S, POPs e redução estruturada de custos.</p>
+        <div class="method-step reveal delay-2">
+          <span>Etapa 03 · Semana 4+</span>
+          <h3>Go-Live &amp; Governança</h3>
+          <p>Entrada assistida em produção, treinamento dos gestores e acompanhamento de indicadores para garantir retorno sustentável.</p>
         </div>
       </div>
-      <a href="Carta_Servicos_ST_Consultoria.pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf">
-        📄 Baixar Carta de Serviços Executiva (PDF • 1 página)
-      </a>
-    </section>
+    </div>
+  </section>
 
-    <footer>
-      © 2026 ST Consultoria e Gestão • @stconsultoriabr • CNPJ 60.979.657/0001-74
-    </footer>
-  </div>
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 ST Consultoria e Gestão · CNPJ 60.979.657/0001-74 · Atendimento Nacional</div>
+      <div class="footer-links">
+        <a href="Carta_Servicos_ST_Consultoria.pdf" target="_blank" rel="noopener noreferrer">Carta de Serviços (PDF)</a>
+        <a href="https://www.instagram.com/stconsultoriabr/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/stconsultoriabr/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://wa.me/5514998288995" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
+    // Subtle navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    // Smooth scroll-reveal transitions
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // FormSubmit + WhatsApp flow (100% preserved)
     const WHATSAPP_ST = '5514998288995';
     const EMAIL_DESTINO = 'gabrielsenshi@gmail.com';
-
     const form = document.getElementById('diagnosticoForm');
     const successBox = document.getElementById('successBox');
     const whatsappLink = document.getElementById('whatsappLink');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-
       const nome = document.getElementById('nome').value.trim();
       const whatsapp = document.getElementById('whatsapp').value.trim();
       const empresa = document.getElementById('empresa').value.trim() || 'Não informada';
       const gargaloEl = document.querySelector('input[name="gargalo"]:checked');
       const gargalo = gargaloEl ? gargaloEl.value : 'Não selecionado';
 
-      // Envio instantâneo em segundo plano via FormSubmit
       try {
         fetch(`https://formsubmit.co/ajax/${EMAIL_DESTINO}`, {
           method: 'POST',
           keepalive: true,
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            _subject: `🚀 Novo Lead ST Consultoria: ${nome} (${empresa})`,
+            _subject: `Novo Lead ST Consultoria: ${nome} (${empresa})`,
             Nome: nome,
             WhatsApp: whatsapp,
             Empresa: empresa,
-            Gargalo_Principal: gargalo
+            Prioridade_Operacional: gargalo
           })
         }).catch(() => {});
       } catch (_) {}
 
       const msgZap = [
-        `Olá! Preenchi o Diagnóstico Rápido da ST Consultoria:`,
+        `Olá! Solicitei o Diagnóstico Operacional no site da ST Consultoria:`,
         ``,
-        `👤 *Nome:* ${nome}`,
-        `🏢 *Empresa:* ${empresa}`,
-        `⚠️ *Maior gargalo:* ${gargalo}`
+        `Nome: ${nome}`,
+        `Empresa: ${empresa}`,
+        `Prioridade: ${gargalo}`
       ].join('\n');
 
       whatsappLink.href = `https://wa.me/${WHATSAPP_ST}?text=${encodeURIComponent(msgZap)}`;
